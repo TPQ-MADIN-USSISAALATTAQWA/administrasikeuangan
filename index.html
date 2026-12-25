@@ -119,11 +119,11 @@
         <div class="card card-custom p-4 shadow-lg" style="width: 100%; max-width: 400px;">
             <div class="text-center mb-4">
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                    <img src="https://lh3.googleusercontent.com/d/1e7Rz-jJoB8IjmIPVefZzqlY4gjLpDZ-N" alt="Logo Kiri" style="width: 68px; height: 68px; object-fit: contain; border-radius: 50%;" onerror="this.src='https://via.placeholder.com/68/8e44ad/ffffff?text=TPQ'">
+                    <img src="https://lh3.googleusercontent.com/d/1fw3GjmAcbYJjxapuSa12X1wSxS8wwWGt" alt="Logo Kiri" style="width: 68px; height: 68px; object-fit: contain; border-radius: 50%;" onerror="this.src='https://via.placeholder.com/68/8e44ad/ffffff?text=TPQ'">
                     <div class="flex-grow-1">
                         <h6 class="fw-bold m-0" style="color: #4a235a; line-height: 1.3;">TPQ - MADIN<br>USSISA 'ALATTAQWA</h6>
                     </div>
-                    <img src="https://lh3.googleusercontent.com/d/1fw3GjmAcbYJjxapuSa12X1wSxS8wwWGt" alt="Logo Kanan" style="width: 68px; height: 68px; object-fit: contain; border-radius: 50%;" onerror="this.src='https://via.placeholder.com/68/8e44ad/ffffff?text=MDN'">
+                    <img src="https://lh3.googleusercontent.com/d/1e7Rz-jJoB8IjmIPVefZzqlY4gjLpDZ-N" alt="Logo Kanan" style="width: 68px; height: 68px; object-fit: contain; border-radius: 50%;" onerror="this.src='https://via.placeholder.com/68/8e44ad/ffffff?text=MDN'">
                 </div>
                 <small class="text-muted fw-medium">Sistem Informasi Keuangan Terpadu</small>
             </div>
@@ -168,15 +168,15 @@
                 <div class="menu-header">Data Transaksi</div>
                 <a @click="go('kas_kelas')" :class="['nav-link', view === 'kas_kelas' ? 'active' : '']"><i class="fa-solid fa-sack-dollar text-warning"></i> Data Kas Kelas</a>
                 <a @click="go('pembayaran_siswa')" :class="['nav-link', view === 'pembayaran_siswa' ? 'active' : '']"><i class="fa-solid fa-user-graduate text-success"></i> Riwayat Pembayaran</a>
-                <a @click="go('tagihan_siswa')" :class="['nav-link', view === 'tagihan_siswa' ? 'active' : '']"><i class="fa-solid fa-file-signature text-primary"></i> Data Tagihan Siswa</a>
-                <a @click="go('tabungan')" :class="['nav-link', view === 'tabungan' ? 'active' : '']"><i class="fa-solid fa-piggy-bank text-info"></i> Data Tabungan Siswa</a>
+                <a @click="go('tagihan_siswa')" :class="['nav-link', view === 'tagihan_siswa' ? 'active' : '']"><i class="fa-solid fa-file-signature text-primary"></i> Data Tagihan Santri</a>
+                <a @click="go('tabungan')" :class="['nav-link', view === 'tabungan' ? 'active' : '']"><i class="fa-solid fa-piggy-bank text-info"></i> Data Tabungan Santri</a>
                 <a v-if="session.role !== 'guru'" @click="go('pendapatan')" :class="['nav-link', view === 'pendapatan' ? 'active' : '']"><i class="fa-solid fa-coins text-success"></i> Pendapatan Lain</a>
                 <a v-if="session.role !== 'guru'" @click="go('pengeluaran')" :class="['nav-link', view === 'pengeluaran' ? 'active' : '']"><i class="fa-solid fa-cart-shopping text-danger"></i> Pengeluaran Kas</a>
                 <a v-if="session.role !== 'guru'" @click="go('utang_pegawai')" :class="['nav-link', view === 'utang_pegawai' ? 'active' : '']"><i class="fa-solid fa-file-invoice-dollar text-warning"></i> Utang Pegawai</a>
                 
                 <div class="menu-header" v-if="session.role !== 'guru'">Master Data</div>
                 <a v-if="session.role === 'admin'" @click="go('users')" :class="['nav-link', view === 'users' ? 'active' : '']"><i class="fa-solid fa-users-gear text-primary"></i> Data Pengguna</a>
-                <a v-if="session.role !== 'guru'" @click="go('siswa')" :class="['nav-link', view === 'siswa' ? 'active' : '']"><i class="fa-solid fa-id-badge text-secondary"></i> Data Siswa</a>
+                <a v-if="session.role !== 'guru'" @click="go('siswa')" :class="['nav-link', view === 'siswa' ? 'active' : '']"><i class="fa-solid fa-id-badge text-secondary"></i> Data Santri</a>
                 <a v-if="session.role !== 'guru'" @click="go('jenis_pendapatan')" :class="['nav-link', view === 'jenis_pendapatan' ? 'active' : '']"><i class="fa-solid fa-tags text-secondary"></i> Jenis Pendapatan</a>
                 <a v-if="session.role !== 'guru'" @click="go('kategori_pengeluaran')" :class="['nav-link', view === 'kategori_pengeluaran' ? 'active' : '']"><i class="fa-solid fa-layer-group text-secondary"></i> Kat. Pengeluaran</a>
                 
@@ -184,8 +184,8 @@
                 <a v-if="session.role !== 'guru'" @click="go('laporan_tunggakan')" :class="['nav-link', view === 'laporan_tunggakan' ? 'active' : '']"><i class="fa-solid fa-file-invoice-dollar text-white"></i> Laporan Tunggakan</a>
             </template>
             
-            <template v-if="session.role === 'siswa'">
-                <div class="menu-header">Menu Siswa</div>
+            <template v-if="session.role === 'santri'">
+                <div class="menu-header">Menu Santri</div>
                 <a @click="go('kas_kelas')" :class="['nav-link', view === 'kas_kelas' ? 'active' : '']"><i class="fa-solid fa-sack-dollar text-warning"></i> Kas Kelas Saya</a>
                 <a @click="go('tagihan_siswa')" :class="['nav-link', view === 'tagihan_siswa' ? 'active' : '']"><i class="fa-solid fa-file-invoice-dollar text-warning"></i> Tagihan Saya</a>
                 <a @click="go('tabungan')" :class="['nav-link', view === 'tabungan' ? 'active' : '']"><i class="fa-solid fa-piggy-bank text-info"></i> History Tabungan Saya</a>
@@ -207,9 +207,9 @@
                 <!-- BLOK DASHBOARD -->
                 <div v-show="view === 'dashboard'">
                     <div class="alert alert-info py-2 mb-3 shadow-sm border-0" v-if="session.role === 'guru'" style="background-color: #ebdef0; color: #5b2c6f;">
-                        <i class="fa-solid fa-chalkboard-user me-2"></i> Dashboard difilter khusus untuk rekapan siswa kelas: <strong>{{ session.kelas }}</strong>
+                        <i class="fa-solid fa-chalkboard-user me-2"></i> Dashboard difilter khusus untuk rekapan santri kelas: <strong>{{ session.kelas }}</strong>
                     </div>
-                    <div class="row g-3 mb-4" v-if="session.role !== 'siswa'">
+                    <div class="row g-3 mb-4" v-if="session.role !== 'santri'">
                         <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 col-6">
                             <div class="dash-card bg-blue shadow"><i class="fa-solid fa-wallet"></i><h3>{{ formatRp(stats.summary.saldo) }}</h3><p>Saldo Kas Utama</p></div>
                         </div>
@@ -229,7 +229,7 @@
                             <div class="dash-card bg-purple shadow"><i class="fa-solid fa-piggy-bank"></i><h3>{{ formatRp(stats.summary.totalTabungan) }}</h3><p>Total Tabungan</p></div>
                         </div>
                     </div>
-                    <div class="row g-3 mb-4" v-if="session.role === 'siswa'">
+                    <div class="row g-3 mb-4" v-if="session.role === 'santri'">
                         <div class="col-md-3 col-6">
                             <div class="dash-card bg-green shadow"><i class="fa-solid fa-hand-holding-dollar"></i><h3>{{ formatRp(stats.summary.pendapatan) }}</h3><p>Telah Dibayar</p></div>
                         </div>
@@ -243,7 +243,7 @@
                             <div class="dash-card bg-purple shadow"><i class="fa-solid fa-piggy-bank"></i><h3>{{ formatRp(stats.summary.totalTabungan) }}</h3><p>Total Tabungan</p></div>
                         </div>
                     </div>
-                    <div class="row g-3" v-if="session.role !== 'siswa'">
+                    <div class="row g-3" v-if="session.role !== 'santri'">
                         <div class="col-md-8">
                             <div class="card-custom p-4 h-100">
                                 <h6 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left me-2" style="color: #8e44ad;"></i> Histori Transaksi Terbaru</h6>
@@ -274,13 +274,13 @@
                     </div>
                 </div>
                 
-                <!-- BLOK RIWAYAT PEMBAYARAN SISWA (DENGAN FILTER HARI INI, TANGGAL & BULAN) -->
+                <!-- BLOK RIWAYAT PEMBAYARAN SANTRI (DENGAN FILTER HARI INI, TANGGAL & BULAN) -->
                 <div v-show="view === 'pembayaran_siswa'">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-cash-register text-success me-2"></i> Riwayat Pembayaran Siswa</h5>
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-cash-register text-success me-2"></i> Riwayat Pembayaran Santri</h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <button v-if="session.role !== 'siswa'" @click="bukaModalBayar" class="btn btn-success btn-sm shadow-sm" style="white-space: nowrap;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Input Bayar</button>
+                                <button v-if="session.role !== 'santri'" @click="bukaModalBayar" class="btn btn-success btn-sm shadow-sm" style="white-space: nowrap;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Input Bayar</button>
                             </div>
                         </div>
 
@@ -296,7 +296,7 @@
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-4 col-12">
                                     <label class="small fw-bold text-muted mb-1">Cari Nama / Invoice / Rincian</label>
-                                    <input type="text" class="form-control form-control-sm" placeholder="Ketik Nama Siswa, Invoice, atau SPP..." v-model="searchHistory">
+                                    <input type="text" class="form-control form-control-sm" placeholder="Ketik Nama Santri, Invoice, atau SPP..." v-model="searchHistory">
                                 </div>
                                 <div class="col-md-3 col-6" v-if="filterHistoryMode === 'tanggal'">
                                     <label class="small fw-bold text-muted mb-1">Pilih Tanggal</label>
@@ -317,7 +317,7 @@
 
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
-                                <thead class="table-light"><tr><th style="width: 50px;"></th><th>Nama Siswa</th><th>Total Nominal Dibayar</th><th class="text-center" style="width: 140px;">Aksi / Cetak</th></tr></thead>
+                                <thead class="table-light"><tr><th style="width: 50px;"></th><th>Nama Santri</th><th>Total Nominal Dibayar</th><th class="text-center" style="width: 140px;">Aksi / Cetak</th></tr></thead>
                                 <tbody v-for="(group, gIdx) in filteredGroupedHistory" :key="group.nama">
                                     <tr class="row-parent" @click="toggleHistory(group.nama)">
                                         <td class="text-center" style="color: #8e44ad;"><i :class="expandedHistory === group.nama ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"></i></td>
@@ -329,14 +329,14 @@
                                         <td colspan="4" class="p-0">
                                             <div class="row-child-container">
                                                 <table class="table table-sm table-bordered bg-white mb-0">
-                                                    <thead class="bg-light"><tr><th>No. Invoice</th><th>Rincian Pembayaran</th><th>Nominal</th><th>Tanggal</th><th v-if="session.role !== 'siswa'" class="text-center">Aksi / Cetak</th></tr></thead>
+                                                    <thead class="bg-light"><tr><th>No. Invoice</th><th>Rincian Pembayaran</th><th>Nominal</th><th>Tanggal</th><th v-if="session.role !== 'santri'" class="text-center">Aksi / Cetak</th></tr></thead>
                                                     <tbody>
                                                         <tr v-for="row in group.details" :key="row[0]">
                                                             <td><span class="badge bg-secondary"><i class="fa-solid fa-receipt me-1"></i>{{ row[3] }}</span></td>
                                                             <td style="white-space: pre-wrap;">{{ row[4] }}<br><small class="text-info">{{ row[7] }}</small></td>
                                                             <td class="text-success fw-bold">{{ formatRp(row[5]) }}</td>
                                                             <td>{{ row[6] }}</td>
-                                                            <td v-if="session.role !== 'siswa'" class="text-center" style="white-space: nowrap;">
+                                                            <td v-if="session.role !== 'santri'" class="text-center" style="white-space: nowrap;">
                                                                 <button v-if="session.role === 'admin'" @click="openModal('edit', row)" class="btn btn-primary btn-action shadow-sm text-white" style="background:#8e44ad; border:none;" title="Edit Transaksi" :disabled="loading"><i class="fa-solid fa-pen-to-square"></i></button>
                                                                 <button @click="doPrintInvoice(row)" class="btn btn-info btn-action shadow-sm text-white ms-1" title="Cetak Invoice Ini" :disabled="loading"><i class="fa-solid fa-print"></i></button>
                                                                 <button v-if="session.role === 'admin'" @click="deleteData(row[0], 'pendapatan')" class="btn btn-danger btn-action shadow-sm text-white ms-1" title="Hapus" :disabled="loading"><i class="fa-solid fa-trash-can"></i></button>
@@ -363,7 +363,7 @@
                             <div class="dash-card bg-primary-custom shadow">
                                 <i class="fa-solid fa-vault"></i>
                                 <h3>{{ formatRp(totalKasKolom.totalBerjalan) }}</h3>
-                                <p>{{ session.role === 'siswa' ? 'Total Kas Berjalan Saya' : 'Total Kas Berjalan Kelas' }}</p>
+                                <p>{{ session.role === 'santri' ? 'Total Kas Berjalan Saya' : 'Total Kas Berjalan Kelas' }}</p>
                             </div>
                         </div>
                         <div class="col-md-4 col-12">
@@ -377,21 +377,21 @@
                             <div class="dash-card bg-danger shadow">
                                 <i class="fa-solid fa-file-invoice-dollar"></i>
                                 <h3>{{ formatRp(totalKasKolom.terhutang) }}</h3>
-                                <p>{{ session.role === 'siswa' ? 'Terhutang Kelas Sebelumnya' : 'Total Terhutang Kelas Sebelumnya' }}</p>
+                                <p>{{ session.role === 'santri' ? 'Terhutang Kelas Sebelumnya' : 'Total Terhutang Kelas Sebelumnya' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 border-bottom pb-3">
                             <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-sack-dollar text-warning me-2"></i> Rekap Kas Harian</h5>
-                            <div class="d-flex gap-2 flex-wrap" v-if="session.role !== 'siswa'">
+                            <div class="d-flex gap-2 flex-wrap" v-if="session.role !== 'santri'">
                                 <button @click="openModalKasAwal" class="btn btn-info btn-sm shadow-sm text-white" :disabled="loading"><i class="fa-solid fa-file-invoice me-1"></i> Set Saldo Awal & Hutang</button>
                                 <button @click="openModalKasHarian" class="btn btn-primary btn-sm shadow-sm" style="background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-calendar-check me-1"></i> Input Kas Harian</button>
                                 <button @click="exportExcelKasKelas" class="btn btn-success btn-sm shadow-sm" :disabled="loading"><i class="fa-solid fa-file-excel me-1"></i> Export</button>
                             </div>
                         </div>
                         
-                        <div class="row g-2 mb-3 align-items-end" v-if="session.role !== 'siswa'">
+                        <div class="row g-2 mb-3 align-items-end" v-if="session.role !== 'santri'">
                             <div class="col-md-3" v-if="session.role === 'admin' || session.role === 'bendahara'">
                                 <label class="small fw-bold text-muted">Filter Kelas</label>
                                 <select class="form-select form-select-sm" v-model="filterKasKelasTarget">
@@ -419,7 +419,7 @@
                             <table class="table table-bordered table-hover align-middle table-kas">
                                 <thead>
                                     <tr>
-                                        <th class="text-start" style="min-width: 150px;">Nama Siswa</th>
+                                        <th class="text-start" style="min-width: 150px;">Nama Santri</th>
                                         <th style="width: 110px;">Saldo Awal</th>
                                         <th style="width: 110px;">Terhutang</th>
                                         <th style="width: 80px;">Minggu 1<br><small>(Tgl 1-7)</small></th>
@@ -446,10 +446,10 @@
                                     </tr>
                                     <tr v-if="rekapKasKelas.length === 0">
                                         <td colspan="10" class="text-center p-4 text-muted">
-                                            Silakan pilih filter kelas yang valid atau pastikan ada data siswa di kelas tersebut.
+                                            Silakan pilih filter kelas yang valid atau pastikan ada data santri di kelas tersebut.
                                         </td>
                                     </tr>
-                                    <tr v-if="rekapKasKelas.length > 0 && session.role !== 'siswa'" class="bg-light" style="border-top: 3px solid #8e44ad;">
+                                    <tr v-if="rekapKasKelas.length > 0 && session.role !== 'santri'" class="bg-light" style="border-top: 3px solid #8e44ad;">
                                         <td class="text-end fw-bold">TOTAL :</td>
                                         <td class="fw-bold text-success">{{ formatRp(totalKasKolom.saldoAwal) }}</td>
                                         <td class="fw-bold text-danger">{{ formatRp(totalKasKolom.terhutang) }}</td>
@@ -467,21 +467,21 @@
                     </div>
                 </div>
                 
-                <!-- BLOK DATA TAGIHAN SISWA (DENGAN FILTER BULAN & BELUM BAYAR) -->
+                <!-- BLOK DATA TAGIHAN SANTRI (DENGAN FILTER BULAN & BELUM BAYAR) -->
                 <div v-show="view === 'tagihan_siswa'">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-file-signature text-primary me-2"></i> Data Tagihan Siswa</h5>
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-file-signature text-primary me-2"></i> Data Tagihan Santri</h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <button v-if="session.role !== 'siswa'" @click="bukaModalBuatTagihan" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Generate</button>
+                                <button v-if="session.role !== 'santri'" @click="bukaModalBuatTagihan" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Generate</button>
                             </div>
                         </div>
 
                         <div class="p-3 bg-light rounded border mb-3">
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-4 col-12">
-                                    <label class="small fw-bold text-muted mb-1">Cari Nama Siswa</label>
-                                    <input type="text" class="form-control form-control-sm" placeholder="Ketik Nama Siswa..." v-model="searchTagihan">
+                                    <label class="small fw-bold text-muted mb-1">Cari Nama Santri</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="Ketik Nama Santri..." v-model="searchTagihan">
                                 </div>
                                 <div class="col-md-4 col-12">
                                     <label class="small fw-bold text-muted mb-1">Filter Bulan / Jenis Tagihan</label>
@@ -500,7 +500,7 @@
 
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
-                                <thead class="table-light"><tr><th style="width: 50px;"></th><th>Nama Siswa</th><th>Total Tagihan</th><th>Total Kekurangan</th><th class="text-center" style="width: 150px;">Aksi</th></tr></thead>
+                                <thead class="table-light"><tr><th style="width: 50px;"></th><th>Nama Santri</th><th>Total Tagihan</th><th>Total Kekurangan</th><th class="text-center" style="width: 150px;">Aksi</th></tr></thead>
                                 <tbody v-for="g in filteredGroupedTagihan" :key="g.nama">
                                     <tr class="row-parent" @click="toggleTagihan(g.nama)">
                                         <td class="text-center" style="color:#8e44ad;"><i :class="expandedTagihan === g.nama ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"></i></td>
@@ -509,7 +509,7 @@
                                         <td class="fw-bold text-danger">{{ formatRp(g.totalKurang) }}</td>
                                         <td class="text-center">
                                             <button class="btn btn-sm btn-outline-primary py-0 px-2 shadow-sm" style="border-color:#8e44ad; color:#8e44ad;" :disabled="loading">Rincian</button>
-                                            <button v-if="session.role !== 'siswa'" class="btn btn-sm btn-success py-0 px-2 ms-1 shadow-sm" @click.stop="kirimInfoTagihanWA(g)" :disabled="loading"><i class="fa-brands fa-whatsapp"></i> WA</button>
+                                            <button v-if="session.role !== 'santri'" class="btn btn-sm btn-success py-0 px-2 ms-1 shadow-sm" @click.stop="kirimInfoTagihanWA(g)" :disabled="loading"><i class="fa-brands fa-whatsapp"></i> WA</button>
                                         </td>
                                     </tr>
                                     <tr v-if="expandedTagihan === g.nama">
@@ -545,22 +545,22 @@
                 <div v-show="view === 'tabungan'">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-piggy-bank text-info me-2"></i> Data Tabungan Siswa <span v-if="session.role==='guru'" class="text-muted fs-6 d-block mt-1">(Kelas: {{ session.kelas || 'Semua' }})</span></h5>
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-piggy-bank text-info me-2"></i> Data Tabungan Santri <span v-if="session.role==='guru'" class="text-muted fs-6 d-block mt-1">(Kelas: {{ session.kelas || 'Semua' }})</span></h5>
                             <div class="d-flex gap-2 flex-wrap">
                                 <input type="text" class="form-control form-control-sm" placeholder="Cari Nama/Kelas..." v-model="searchTabungan">
-                                <button v-if="session.role !== 'siswa'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
+                                <button v-if="session.role !== 'santri'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
                                 <button @click="exportExcel" class="btn btn-success btn-sm shadow-sm" :disabled="loading"><i class="fa-solid fa-file-excel me-1"></i> Export XLSX</button>
                             </div>
                         </div>
                         
-                        <div class="mb-3" v-if="session.role !== 'siswa' && session.role !== 'guru' && listKelas.length > 0">
+                        <div class="mb-3" v-if="session.role !== 'santri' && session.role !== 'guru' && listKelas.length > 0">
                             <span class="text-muted fw-bold small me-2"><i class="fa-solid fa-filter"></i> Rekomendasi Filter:</span>
                             <span class="chip-filter" @click="searchTabungan=''">Semua Kelas</span>
                             <span v-for="k in listKelas" :key="k" class="chip-filter" @click="searchTabungan=k">{{ k }}</span>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
-                                <thead class="table-light"><tr><th style="width: 50px;"></th><th>Nama Siswa</th><th>Kelas</th><th>Saldo Akhir</th><th v-if="session.role === 'admin' || session.role === 'bendahara' || session.role === 'guru'" class="text-center" style="width: 100px;">Aksi</th></tr></thead>
+                                <thead class="table-light"><tr><th style="width: 50px;"></th><th>Nama Santri</th><th>Kelas</th><th>Saldo Akhir</th><th v-if="session.role === 'admin' || session.role === 'bendahara' || session.role === 'guru'" class="text-center" style="width: 100px;">Aksi</th></tr></thead>
                                 <tbody v-for="g in groupedTabungan" :key="g.nama">
                                     <tr class="row-parent" @click="toggleTabungan(g.nama)">
                                         <td class="text-center" style="color:#8e44ad;"><i :class="expandedTabungan === g.nama ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"></i></td>
@@ -604,9 +604,9 @@
                 <div v-show="['users', 'siswa', 'pendapatan', 'pengeluaran', 'utang_pegawai', 'jenis_pendapatan', 'kategori_pengeluaran'].includes(view)">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 border-bottom pb-3">
-                            <h5 class="fw-bold text-capitalize m-0 mb-3 mb-md-0"><i class="fa-solid fa-table text-primary me-2"></i> Data {{ view.replace('_', ' ') }}</h5>
+                            <h5 class="fw-bold text-capitalize m-0 mb-3 mb-md-0"><i class="fa-solid fa-table text-primary me-2"></i> Data {{ view === 'siswa' ? 'Santri' : view.replace('_', ' ') }}</h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <button v-if="session.role !== 'siswa' && session.role !== 'guru'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
+                                <button v-if="session.role !== 'santri' && session.role !== 'guru'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
                                 <button @click="exportExcel" class="btn btn-success btn-sm shadow-sm" :disabled="loading"><i class="fa-solid fa-file-excel me-1"></i> Export XLSX</button>
                             </div>
                         </div>
@@ -641,14 +641,14 @@
                 
                 <div v-show="view === 'laporan_tunggakan'">
                     <div class="card-custom p-4 no-print">
-                        <h5 class="fw-bold mb-4"><i class="fa-solid fa-file-invoice-dollar text-danger me-2"></i> Laporan Tunggakan Siswa</h5>
+                        <h5 class="fw-bold mb-4"><i class="fa-solid fa-file-invoice-dollar text-danger me-2"></i> Laporan Tunggakan Santri</h5>
                         <div class="row g-3 mb-4">
                             <div class="col-md-3">
                                 <label class="small fw-bold text-muted">Periode (Nama Tagihan / Bulan)</label>
                                 <input type="text" class="form-control form-control-sm" v-model="filterTunggakan.periode" placeholder="Cari bulan/tahun...">
                             </div>
                             <div class="col-md-3">
-                                <label class="small fw-bold text-muted">Pelanggan/Siswa</label>
+                                <label class="small fw-bold text-muted">Santri</label>
                                 <input type="text" class="form-control form-control-sm" v-model="filterTunggakan.siswa" placeholder="Cari nama/NIS...">
                             </div>
                             <div class="col-md-3">
@@ -673,8 +673,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="p-3 bg-warning bg-opacity-10 border border-warning rounded text-center">
-                                    <h6 class="text-warning text-dark mb-1 fw-bold">Jumlah Siswa Menunggak</h6>
-                                    <h4 class="text-dark mb-0 fw-bold">{{ summaryTunggakan.jumlahSiswa }} Siswa</h4>
+                                    <h6 class="text-warning text-dark mb-1 fw-bold">Jumlah Santri Menunggak</h6>
+                                    <h4 class="text-dark mb-0 fw-bold">{{ summaryTunggakan.jumlahSiswa }} Santri</h4>
                                 </div>
                             </div>
                         </div>
@@ -682,11 +682,11 @@
                     
                     <div class="card-custom p-4" id="tunggakan-print-area" :class="{'d-block': printMode === 'tunggakan'}">
                         <div class="d-none d-print-block text-center mb-4 border-bottom pb-3">
-                            <h3 class="fw-bold mb-1">LAPORAN TUNGGAKAN SISWA</h3>
+                            <h3 class="fw-bold mb-1">LAPORAN TUNGGAKAN SANTRI</h3>
                             <p class="text-muted mb-0">TPQ - MADIN USSISA 'ALATTAQWA</p>
                             <div class="mt-2 d-flex justify-content-center gap-4">
                                 <span><strong>Total Tunggakan Keseluruhan:</strong> <span class="text-danger">{{ formatRp(summaryTunggakan.total) }}</span></span>
-                                <span><strong>Jumlah Siswa Menunggak:</strong> {{ summaryTunggakan.jumlahSiswa }} Siswa</span>
+                                <span><strong>Jumlah Santri Menunggak:</strong> {{ summaryTunggakan.jumlahSiswa }} Santri</span>
                             </div>
                         </div>
                         <div class="table-responsive">
@@ -694,7 +694,7 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>NIS</th>
-                                        <th>Nama Siswa</th>
+                                        <th>Nama Santri</th>
                                         <th>Kelas</th> 
                                         <th>Rincian Tagihan</th>
                                         <th class="text-end">Nominal Tagihan</th>
@@ -748,7 +748,7 @@
                     <div class="row mb-4 text-dark fs-6">
                         <div class="col-6">
                             <table class="table-sm table-borderless">
-                                <tr><td><strong>Nama Siswa</strong></td><td>: {{ cetakData[1] }}</td></tr>
+                                <tr><td><strong>Nama Santri</strong></td><td>: {{ cetakData[1] }}</td></tr>
                                 <tr><td><strong>No. Invoice</strong></td><td>: {{ cetakData[3] }}</td></tr>
                             </table>
                         </div>
@@ -781,7 +781,7 @@
                     <div class="invoice-kop">
                         <img src="https://lh3.googleusercontent.com/d/1e7Rz-jJoB8IjmIPVefZzqlY4gjLpDZ-N" width="70" onerror="this.style.display='none'">
                         <div class="text-center flex-grow-1 px-2">
-                            <h3 class="m-0 fw-bold">RIWAYAT PEMBAYARAN SISWA</h3>
+                            <h3 class="m-0 fw-bold">RIWAYAT PEMBAYARAN SANTRI</h3>
                             <p class="m-0 fw-bold">TPQ - MADIN USSISA 'ALATTAQWA</p>
                             <small class="text-muted">Sistem Administrasi Terpadu</small>
                         </div>
@@ -790,7 +790,7 @@
                     <div class="row mb-4 text-dark fs-6">
                         <div class="col-6">
                             <table class="table-sm table-borderless">
-                                <tr><td><strong>Nama Siswa</strong></td><td>: {{ cetakRiwayatData.nama }}</td></tr>
+                                <tr><td><strong>Nama Santri</strong></td><td>: {{ cetakRiwayatData.nama }}</td></tr>
                                 <tr><td><strong>Total Transaksi</strong></td><td>: {{ cetakRiwayatData.details.length }} Kali Pembayaran</td></tr>
                             </table>
                         </div>
@@ -830,7 +830,7 @@
                 <div class="mb-3">
                     <label class="form-label fw-bold">Sasaran Tagihan</label>
                     <select class="form-select" v-model="formBuatTagihan.tipe">
-                        <option value="semua">Semua Siswa Aktif</option><option value="kelas">Berdasarkan Jenjang Kelas</option><option value="individu">Siswa Tertentu</option>
+                        <option value="semua">Semua Santri Aktif</option><option value="kelas">Berdasarkan Jenjang Kelas</option><option value="individu">Santri Tertentu</option>
                     </select>
                 </div>
                 <div class="mb-3" v-if="formBuatTagihan.tipe === 'kelas'">
@@ -840,9 +840,9 @@
                     </select>
                 </div>
                 <div class="mb-3" v-if="formBuatTagihan.tipe === 'individu'">
-                    <label class="form-label fw-bold">Pilih Siswa</label>
+                    <label class="form-label fw-bold">Pilih Santri</label>
                     <div class="input-group">
-                        <input type="text" class="form-control" v-model="searchSiswaInput" @input="formBuatTagihan.siswa = null" @keyup.enter="bukaModalPilihSiswa('tagihan')" placeholder="Ketik Nama/NIS Siswa...">
+                        <input type="text" class="form-control" v-model="searchSiswaInput" @input="formBuatTagihan.siswa = null" @keyup.enter="bukaModalPilihSiswa('tagihan')" placeholder="Ketik Nama/NIS Santri...">
                         <button class="btn btn-primary" style="background:#8e44ad; border:none;" @click="bukaModalPilihSiswa('tagihan')"><i class="fa-solid fa-magnifying-glass me-1"></i> Cari</button>
                     </div>
                 </div>
@@ -867,14 +867,14 @@
         <div v-if="modalBayar.show" class="modal-custom">
             <div class="modal-body-custom shadow-lg">
                 <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
-                    <h5 class="fw-bold m-0 text-success"><i class="fa-solid fa-cash-register me-2"></i> Form Pembayaran Siswa</h5>
+                    <h5 class="fw-bold m-0 text-success"><i class="fa-solid fa-cash-register me-2"></i> Form Pembayaran Santri</h5>
                     <i class="fa-solid fa-xmark fs-5 text-secondary cursor-pointer" @click="modalBayar.show = false"></i>
                 </div>
                 <div class="mb-3 row align-items-center">
-                    <label class="col-sm-3 col-form-label fw-bold">Pilih Siswa</label>
+                    <label class="col-sm-3 col-form-label fw-bold">Pilih Santri</label>
                     <div class="col-sm-9">
                         <div class="input-group">
-                            <input type="text" class="form-control" v-model="searchSiswaInput" @input="formBayar.siswa = null" @keyup.enter="bukaModalPilihSiswa('bayar')" placeholder="Ketik Nama/NIS Siswa...">
+                            <input type="text" class="form-control" v-model="searchSiswaInput" @input="formBayar.siswa = null" @keyup.enter="bukaModalPilihSiswa('bayar')" placeholder="Ketik Nama/NIS Santri...">
                             <button @click="bukaModalPilihSiswa('bayar')" class="btn btn-primary" style="background:#8e44ad; border:none;"><i class="fa-solid fa-magnifying-glass me-1"></i> Cari</button>
                         </div>
                     </div>
@@ -957,7 +957,7 @@
                         </div>
                         <div class="col-md-5">
                             <div class="p-2 rounded border mb-3 text-center" :class="formBayar.saldoSiswa >= formBayar.metodeBayar.tabungan ? 'bg-success bg-opacity-10 border-success text-success' : 'bg-danger bg-opacity-10 border-danger text-danger'">
-                                <i class="fa-solid fa-piggy-bank me-1 mb-1"></i> Saldo Tabungan Siswa:<br><strong class="fs-6">{{ formatRp(formBayar.saldoSiswa) }}</strong>
+                                <i class="fa-solid fa-piggy-bank me-1 mb-1"></i> Saldo Tabungan Santri:<br><strong class="fs-6">{{ formatRp(formBayar.saldoSiswa) }}</strong>
                             </div>
                             <div class="p-3 rounded border bg-light shadow-sm">
                                 <div class="d-flex justify-content-between mb-1">
@@ -987,7 +987,7 @@
         <div v-if="modalSiswa.show" class="modal-custom" style="z-index: 1070;">
             <div class="modal-body-custom shadow-lg">
                 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
-                    <h6 class="m-0 fw-bold text-primary" style="color:#8e44ad !important;"><i class="fa-solid fa-users me-2"></i> Pilih Data Siswa</h6><button @click="modalSiswa.show = false" class="btn-close"></button>
+                    <h6 class="m-0 fw-bold text-primary" style="color:#8e44ad !important;"><i class="fa-solid fa-users me-2"></i> Pilih Data Santri</h6><button @click="modalSiswa.show = false" class="btn-close"></button>
                 </div>
                 
                 <div class="mb-2" v-if="session.role !== 'guru' && listKelas.length > 0">
@@ -1000,14 +1000,14 @@
                 </div>
                 <div class="table-responsive" style="max-height: 300px;">
                     <table class="table table-hover table-sm align-middle">
-                        <thead class="table-light"><tr><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th class="text-center">Pilih</th></tr></thead>
+                        <thead class="table-light"><tr><th>NIS</th><th>Nama Santri</th><th>Kelas</th><th class="text-center">Pilih</th></tr></thead>
                         <tbody>
                             <tr v-for="(s, idx) in filteredListSiswa" :key="idx">
                                 <td>{{ s.nis }}</td><td class="fw-bold">{{ s.nama }}</td><td>{{ s.kelas }}</td>
                                 <td class="text-center"><button @click="pilihSiswa(s)" class="btn btn-success btn-sm py-1 px-3 shadow-sm"><i class="fa-solid fa-check"></i></button></td>
                             </tr>
                             <tr v-if="filteredListSiswa.length === 0">
-                                <td colspan="4" class="text-center text-muted py-3">Siswa tidak ditemukan.</td>
+                                <td colspan="4" class="text-center text-muted py-3">Santri tidak ditemukan.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1044,13 +1044,13 @@
                     <i class="fa-solid fa-xmark cursor-pointer fs-5 text-secondary" @click="modalKasAwal.show = false"></i>
                 </div>
                 <div class="alert alert-secondary small py-2 mb-3">
-                    Gunakan menu ini untuk menambahkan Saldo Kas tahun sebelumnya, atau mencatat tunggakan (Terhutang) untuk tiap siswa.
+                    Gunakan menu ini untuk menambahkan Saldo Kas tahun sebelumnya, atau mencatat tunggakan (Terhutang) untuk tiap santri.
                 </div>
                 <div class="table-responsive" style="max-height: 400px;">
                     <table class="table table-sm table-hover align-middle border">
                         <thead class="table-light position-sticky top-0 shadow-sm" style="z-index: 5;">
                             <tr>
-                                <th>Nama Siswa</th>
+                                <th>Nama Santri</th>
                                 <th style="width: 180px;">Saldo Awal (Rp)</th>
                                 <th style="width: 180px;">Terhutang (Rp)</th>
                             </tr>
@@ -1096,7 +1096,7 @@
                         <thead class="table-light position-sticky top-0 shadow-sm" style="z-index: 5;">
                             <tr>
                                 <th style="width: 50px;" class="text-center">Bayar</th>
-                                <th>Nama Siswa</th>
+                                <th>Nama Santri</th>
                                 <th style="width: 150px;">Nominal (Rp)</th>
                             </tr>
                         </thead>
@@ -1117,7 +1117,7 @@
                     </table>
                 </div>
                 <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-                    <div class="fw-bold">Total Terpilih: <span class="text-success">{{ formKasHarian.list.filter(x => x.bayar).length }} Siswa</span></div>
+                    <div class="fw-bold">Total Terpilih: <span class="text-success">{{ formKasHarian.list.filter(x => x.bayar).length }} Santri</span></div>
                     <div class="d-flex gap-2">
                         <button @click="modalKasHarian.show = false" class="btn btn-light shadow-sm">Batal</button>
                         <button @click="submitKasHarian" class="btn btn-success px-4 shadow-sm" :disabled="loading || formKasHarian.list.length === 0"><i class="fa-solid fa-floppy-disk me-1"></i> Simpan Data</button>
@@ -1143,7 +1143,7 @@
                             </select>
                             
                             <div v-else-if="head.toLowerCase().includes('nama') && view === 'tabungan'">
-                                <input type="text" :list="'datalist-siswa-' + i" v-model="modal.formData[i]" class="form-control bg-light" placeholder="Ketik/Pilih Nama Siswa...">
+                                <input type="text" :list="'datalist-siswa-' + i" v-model="modal.formData[i]" class="form-control bg-light" placeholder="Ketik/Pilih Nama Santri...">
                                 <datalist :id="'datalist-siswa-' + i">
                                     <option v-for="s in siswaDatalist" :value="s.nama">{{ s.nis }} - {{ s.kelas }}</option>
                                 </datalist>
@@ -1316,10 +1316,10 @@ createApp({
         rekapKasKelas() {
             if (this.view !== 'kas_kelas') return [];
             let targetKelas = this.session.role === 'guru' ? this.session.kelas : this.filterKasKelasTarget;
-            if (this.session.role === 'siswa') targetKelas = this.session.kelas; 
+            if (this.session.role === 'santri') targetKelas = this.session.kelas; 
             let students = this.listSiswa;
             if (targetKelas) students = students.filter(s => s.kelas.toLowerCase() === targetKelas.toLowerCase());
-            if (this.session.role === 'siswa') students = students.filter(s => s.nama.toLowerCase() === this.session.nama.toLowerCase());
+            if (this.session.role === 'santri') students = students.filter(s => s.nama.toLowerCase() === this.session.nama.toLowerCase());
             let matrix = students.map(s => {
                 let kAwal = this.kasAwalList.find(x => x[1].toLowerCase() === s.nama.toLowerCase() && x[2].toLowerCase() === s.kelas.toLowerCase());
                 let sAwal = kAwal ? Number(kAwal[3]) : 0;
@@ -1520,13 +1520,13 @@ createApp({
             const siswa = this.listSiswa.find(s => s.nama === group.nama);
             const noHp = siswa ? this.formatNoWA(siswa.noHp) : '';
             
-            let text = `*INFO TAGIHAN TPQ - MADIN USSISA 'ALATTAQWA*\nSistem Administrasi Terpadu\n\nNama Siswa: ${group.nama}\n\nRincian Tunggakan Belum Dibayar:\n`;
+            let text = `*INFO TAGIHAN TPQ - MADIN USSISA 'ALATTAQWA*\nSistem Administrasi Terpadu\n\nNama Santri: ${group.nama}\n\nRincian Tunggakan Belum Dibayar:\n`;
             group.details.forEach((r, i) => {
                 text += `${i+1}. ${r[3]} (Sisa: ${this.formatRp(r[6])})\n`;
             });
             text += `\n*Total Kekurangan: ${this.formatRp(group.totalKurang)}*\n\nMohon untuk dapat segera diselesaikan. Terima kasih.`;
             if(!noHp) {
-                Swal.fire('Info', 'Nomor HP tidak ditemukan di database untuk siswa ini. Teks pesan telah disalin ke clipboard.', 'warning');
+                Swal.fire('Info', 'Nomor HP tidak ditemukan di database untuk santri ini. Teks pesan telah disalin ke clipboard.', 'warning');
                 this.salinKeClipboard(text, 'Tagihan');
                 return;
             }
@@ -1737,7 +1737,7 @@ createApp({
         exportExcelKasKelas() {
             if(this.rekapKasKelas.length === 0) return this.toast('Data kosong', 'warning');
             let sheetData = this.rekapKasKelas.map(r => ({
-                "Nama Siswa": r.nama,
+                "Nama Santri": r.nama,
                 "Kelas": r.kelas,
                 "Saldo Awal (Rp)": r.saldoAwal,
                 "Terhutang (Rp)": r.terhutang,
@@ -1761,7 +1761,7 @@ createApp({
         },
         async submitBuatTagihan() {
             if(!this.formBuatTagihan.jenis || !this.formBuatTagihan.nominal) return Swal.fire('Peringatan', 'Lengkapi Jenis dan Nominal Tagihan', 'warning');
-            if(this.formBuatTagihan.tipe === 'individu' && !this.formBuatTagihan.siswa) return Swal.fire('Peringatan', 'Pilih Siswa terlebih dahulu', 'warning');
+            if(this.formBuatTagihan.tipe === 'individu' && !this.formBuatTagihan.siswa) return Swal.fire('Peringatan', 'Pilih Santri terlebih dahulu', 'warning');
             if(this.formBuatTagihan.tipe === 'kelas' && !this.formBuatTagihan.kelasTarget) return Swal.fire('Peringatan', 'Pilih Jenjang Kelas', 'warning');
             this.loading = true;
             try {
@@ -1846,7 +1846,7 @@ createApp({
                 return Swal.fire('Nominal Tidak Sesuai', 'Total Bayar (Multi Metode) harus sama dengan Total Tagihan Keranjang (' + this.formatRp(this.totalTagihanCart) + '). Silakan cek kembali.', 'warning');
             }
             if(this.formBayar.metodeBayar.tabungan > 0 && this.formBayar.metodeBayar.tabungan > this.formBayar.saldoSiswa) {
-                return Swal.fire('Saldo Tidak Mencukupi', 'Nominal potongan tabungan melebihi sisa saldo tabungan siswa.', 'error');
+                return Swal.fire('Saldo Tidak Mencukupi', 'Nominal potongan tabungan melebihi sisa saldo tabungan santri.', 'error');
             }
             this.loading = true;
             const payload = {
@@ -1858,7 +1858,7 @@ createApp({
                 const res = await this.apiCall('prosesPembayaranSiswa', { payload: payload });
                 this.loading = false;
                 if(res.success) {
-                    let textWA = `*BUKTI PEMBAYARAN TPQ - MADIN USSISA 'ALATTAQWA*\nSistem Administrasi Terpadu\n\nNama Siswa: ${payload.siswa.nama}\nNo. Invoice: ${payload.invoice}\nTanggal: ${payload.tglBayar}\n\nRincian Pembayaran:\n`;
+                    let textWA = `*BUKTI PEMBAYARAN TPQ - MADIN USSISA 'ALATTAQWA*\nSistem Administrasi Terpadu\n\nNama Santri: ${payload.siswa.nama}\nNo. Invoice: ${payload.invoice}\nTanggal: ${payload.tglBayar}\n\nRincian Pembayaran:\n`;
                     payload.items.forEach(i => { textWA += `- ${i.jenis} : ${this.formatRp(i.nilai_bayar)}\n`; });
                     textWA += `\n*Total Dibayar: ${this.formatRp(payload.total)}*\n\nTerima kasih atas pembayarannya.`;
                     
@@ -1873,7 +1873,7 @@ createApp({
                         if (result.isConfirmed) {
                             if(noHp) window.open(`https://wa.me/${noHp}?text=${encodeURIComponent(textWA)}`, '_blank');
                             else {
-                                Swal.fire('Info', 'Nomor HP siswa tidak terdaftar di sistem. Rincian disalin ke clipboard.', 'warning');
+                                Swal.fire('Info', 'Nomor HP santri tidak terdaftar di sistem. Rincian disalin ke clipboard.', 'warning');
                                 this.salinKeClipboard(textWA, 'Kwitansi');
                             }
                         }
@@ -1913,7 +1913,7 @@ createApp({
                 this.loading = false;
                 if(res.success) {
                     this.stats = res;
-                    this.$nextTick(() => { if(this.view === 'dashboard' && this.session.role !== 'siswa') this.renderChart(); });
+                    this.$nextTick(() => { if(this.view === 'dashboard' && this.session.role !== 'santri') this.renderChart(); });
                 }
             } catch(err) { this.loading = false; }
         },
@@ -1922,7 +1922,7 @@ createApp({
             const ctx = document.getElementById('chartIncome');
             if(ctx && this.stats.chartPendapatan.labels.length > 0) {
                 let chartColors = ['#8e44ad', '#2ecc71', '#f1c40f', '#e74c3c', '#9b59b6'];
-                if(this.session.role === 'siswa') chartColors = ['#e74c3c', '#2ecc71'];
+                if(this.session.role === 'santri') chartColors = ['#e74c3c', '#2ecc71'];
                 myChart = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
@@ -2012,7 +2012,7 @@ createApp({
                 return {
                     "No": index + 1,
                     "NIS": row.nis,
-                    "Nama Siswa": row.nama,
+                    "Nama Santri": row.nama,
                     "Kelas": row.kelas,
                     "Rincian Tagihan": row.jenis,
                     "Nominal Tagihan (Rp)": row.nominal,
