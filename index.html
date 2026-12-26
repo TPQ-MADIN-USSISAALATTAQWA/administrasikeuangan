@@ -157,7 +157,7 @@
                 <h6 class="fw-bold m-0 text-white" style="font-size: 13px;"><i class="fa-solid fa-mosque me-2"></i>TPQ - MADIN USSISA 'ALATTAQWA</h6>
             </div>
             <div class="text-center py-2 bg-dark bg-opacity-25" style="font-size:11px; color:#fdfefe;">
-                Login: <span class="fw-bold text-warning text-uppercase"><i class="fa-solid fa-user-shield me-1"></i> {{ session.role }}</span>
+                Login: <span class="fw-bold text-warning text-uppercase"><i class="fa-solid fa-user-shield me-1"></i> {{ isSantri ? 'SANTRI' : session.role }}</span>
                 <div v-if="session.role === 'guru' && session.kelas" class="mt-1 text-info fw-bold"><i class="fa-solid fa-chalkboard-user"></i> {{ session.kelas }}</div>
             </div>
             
@@ -184,7 +184,7 @@
                 <a v-if="session.role !== 'guru'" @click="go('laporan_tunggakan')" :class="['nav-link', view === 'laporan_tunggakan' ? 'active' : '']"><i class="fa-solid fa-file-invoice-dollar text-white"></i> Laporan Tunggakan</a>
             </template>
             
-            <template v-if="session.role === 'santri'">
+            <template v-if="isSantri">
                 <div class="menu-header">Menu Santri</div>
                 <a @click="go('kas_kelas')" :class="['nav-link', view === 'kas_kelas' ? 'active' : '']"><i class="fa-solid fa-sack-dollar text-warning"></i> Kas Kelas Saya</a>
                 <a @click="go('tagihan_siswa')" :class="['nav-link', view === 'tagihan_siswa' ? 'active' : '']"><i class="fa-solid fa-file-invoice-dollar text-warning"></i> Tagihan Saya</a>
@@ -197,9 +197,14 @@
         </nav>
         
         <div id="content">
-            <div class="top-navbar d-flex justify-content-between">
+            <div class="top-navbar d-flex justify-content-between align-items-center">
                 <div @click="sidebarOpen = !sidebarOpen" style="cursor:pointer; padding: 10px;"><i class="fa-solid fa-bars fs-4"></i></div>
-                <div class="fw-bold"><i class="fa-solid fa-circle-user fs-5 me-2 align-middle text-light"></i> {{ session.nama }}</div>
+                <div class="d-flex align-items-center gap-3">
+                    <button @click="sinkronData" class="btn btn-sm btn-light fw-bold shadow-sm" style="color: #4a235a;" :disabled="loading" title="Reset Cache & Ambil Data Terbaru dari Spreadsheet">
+                        <i class="fa-solid fa-arrows-rotate me-1" :class="{'fa-spin': loading}"></i> <span class="d-none d-sm-inline">Sinkron Data</span>
+                    </button>
+                    <div class="fw-bold"><i class="fa-solid fa-circle-user fs-5 me-2 align-middle text-light"></i> {{ session.nama }}</div>
+                </div>
             </div>
             
             <div class="main-container" :class="{'printing-invoice': printMode === 'invoice', 'printing-riwayat': printMode === 'riwayat', 'printing-tunggakan': printMode === 'tunggakan'}">
@@ -209,7 +214,7 @@
                     <div class="alert alert-info py-2 mb-3 shadow-sm border-0" v-if="session.role === 'guru'" style="background-color: #ebdef0; color: #5b2c6f;">
                         <i class="fa-solid fa-chalkboard-user me-2"></i> Dashboard difilter khusus untuk rekapan santri kelas: <strong>{{ session.kelas }}</strong>
                     </div>
-                    <div class="row g-3 mb-4" v-if="session.role !== 'santri'">
+                    <div class="row g-3 mb-4" v-if="!isSantri">
                         <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 col-6">
                             <div class="dash-card bg-blue shadow"><i class="fa-solid fa-wallet"></i><h3>{{ formatRp(stats.summary.saldo) }}</h3><p>Saldo Kas Utama</p></div>
                         </div>
@@ -229,7 +234,7 @@
                             <div class="dash-card bg-purple shadow"><i class="fa-solid fa-piggy-bank"></i><h3>{{ formatRp(stats.summary.totalTabungan) }}</h3><p>Total Tabungan</p></div>
                         </div>
                     </div>
-                    <div class="row g-3 mb-4" v-if="session.role === 'santri'">
+                    <div class="row g-3 mb-4" v-if="isSantri">
                         <div class="col-md-3 col-6">
                             <div class="dash-card bg-green shadow"><i class="fa-solid fa-hand-holding-dollar"></i><h3>{{ formatRp(stats.summary.pendapatan) }}</h3><p>Telah Dibayar</p></div>
                         </div>
@@ -243,10 +248,10 @@
                             <div class="dash-card bg-purple shadow"><i class="fa-solid fa-piggy-bank"></i><h3>{{ formatRp(stats.summary.totalTabungan) }}</h3><p>Total Tabungan</p></div>
                         </div>
                     </div>
-                    <div class="row g-3" v-if="session.role !== 'santri'">
+                    <div class="row g-3">
                         <div class="col-md-8">
                             <div class="card-custom p-4 h-100">
-                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left me-2" style="color: #8e44ad;"></i> Histori Transaksi Terbaru</h6>
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left me-2" style="color: #8e44ad;"></i> {{ isSantri ? 'Histori Pembayaran Terbaru Saya' : 'Histori Transaksi Terbaru' }}</h6>
                                 <div class="table-responsive">
                                     <table class="table table-sm table-hover align-middle">
                                         <thead class="table-light"><tr><th>Nama</th><th>Keterangan</th><th>Nominal</th><th>Tanggal</th></tr></thead>
@@ -265,7 +270,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="card-custom p-4 h-100 text-center">
-                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie me-2" style="color: #8e44ad;"></i>Grafik Pendapatan</h6>
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie me-2" style="color: #8e44ad;"></i>{{ isSantri ? 'Ringkasan Pembayaran Saya' : 'Grafik Pendapatan' }}</h6>
                                 <div style="position: relative; height: 220px; width: 100%;">
                                     <canvas id="chartIncome"></canvas>
                                 </div>
@@ -274,13 +279,13 @@
                     </div>
                 </div>
                 
-                <!-- BLOK RIWAYAT PEMBAYARAN SANTRI (DENGAN FILTER HARI INI, TANGGAL & BULAN) -->
+                <!-- BLOK RIWAYAT PEMBAYARAN SANTRI -->
                 <div v-show="view === 'pembayaran_siswa'">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-cash-register text-success me-2"></i> Riwayat Pembayaran Santri</h5>
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-cash-register text-success me-2"></i> {{ isSantri ? 'Riwayat Pembayaran Saya' : 'Riwayat Pembayaran Santri' }}</h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <button v-if="session.role !== 'santri'" @click="bukaModalBayar" class="btn btn-success btn-sm shadow-sm" style="white-space: nowrap;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Input Bayar</button>
+                                <button v-if="!isSantri" @click="bukaModalBayar" class="btn btn-success btn-sm shadow-sm" style="white-space: nowrap;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Input Bayar</button>
                             </div>
                         </div>
 
@@ -295,8 +300,8 @@
                             </div>
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-4 col-12">
-                                    <label class="small fw-bold text-muted mb-1">Cari Nama / Invoice / Rincian</label>
-                                    <input type="text" class="form-control form-control-sm" placeholder="Ketik Nama Santri, Invoice, atau SPP..." v-model="searchHistory">
+                                    <label class="small fw-bold text-muted mb-1">{{ isSantri ? 'Cari Invoice / Rincian SPP' : 'Cari Nama / Invoice / Rincian' }}</label>
+                                    <input type="text" class="form-control form-control-sm" :placeholder="isSantri ? 'Ketik Invoice atau SPP...' : 'Ketik Nama Santri, Invoice, atau SPP...'" v-model="searchHistory">
                                 </div>
                                 <div class="col-md-3 col-6" v-if="filterHistoryMode === 'tanggal'">
                                     <label class="small fw-bold text-muted mb-1">Pilih Tanggal</label>
@@ -308,7 +313,7 @@
                                 </div>
                                 <div class="col-md-5 col-12">
                                     <div class="p-2 bg-white border rounded d-flex justify-content-between align-items-center">
-                                        <span class="small text-muted">Total Masuk (Filter):</span>
+                                        <span class="small text-muted">{{ isSantri ? 'Total Dibayar (Filter):' : 'Total Masuk (Filter):' }}</span>
                                         <span class="fw-bold text-success fs-6">{{ formatRp(summaryHistoryFiltered.total) }} <small class="text-muted fw-normal">({{ summaryHistoryFiltered.jumlahTransaksi }} trx)</small></span>
                                     </div>
                                 </div>
@@ -329,14 +334,14 @@
                                         <td colspan="4" class="p-0">
                                             <div class="row-child-container">
                                                 <table class="table table-sm table-bordered bg-white mb-0">
-                                                    <thead class="bg-light"><tr><th>No. Invoice</th><th>Rincian Pembayaran</th><th>Nominal</th><th>Tanggal</th><th v-if="session.role !== 'santri'" class="text-center">Aksi / Cetak</th></tr></thead>
+                                                    <thead class="bg-light"><tr><th>No. Invoice</th><th>Rincian Pembayaran</th><th>Nominal</th><th>Tanggal</th><th v-if="!isSantri" class="text-center">Aksi / Cetak</th></tr></thead>
                                                     <tbody>
                                                         <tr v-for="row in group.details" :key="row[0]">
                                                             <td><span class="badge bg-secondary"><i class="fa-solid fa-receipt me-1"></i>{{ row[3] }}</span></td>
                                                             <td style="white-space: pre-wrap;">{{ row[4] }}<br><small class="text-info">{{ row[7] }}</small></td>
                                                             <td class="text-success fw-bold">{{ formatRp(row[5]) }}</td>
                                                             <td>{{ row[6] }}</td>
-                                                            <td v-if="session.role !== 'santri'" class="text-center" style="white-space: nowrap;">
+                                                            <td v-if="!isSantri" class="text-center" style="white-space: nowrap;">
                                                                 <button v-if="session.role === 'admin'" @click="openModal('edit', row)" class="btn btn-primary btn-action shadow-sm text-white" style="background:#8e44ad; border:none;" title="Edit Transaksi" :disabled="loading"><i class="fa-solid fa-pen-to-square"></i></button>
                                                                 <button @click="doPrintInvoice(row)" class="btn btn-info btn-action shadow-sm text-white ms-1" title="Cetak Invoice Ini" :disabled="loading"><i class="fa-solid fa-print"></i></button>
                                                                 <button v-if="session.role === 'admin'" @click="deleteData(row[0], 'pendapatan')" class="btn btn-danger btn-action shadow-sm text-white ms-1" title="Hapus" :disabled="loading"><i class="fa-solid fa-trash-can"></i></button>
@@ -363,7 +368,7 @@
                             <div class="dash-card bg-primary-custom shadow">
                                 <i class="fa-solid fa-vault"></i>
                                 <h3>{{ formatRp(totalKasKolom.totalBerjalan) }}</h3>
-                                <p>{{ session.role === 'santri' ? 'Total Kas Berjalan Saya' : 'Total Kas Berjalan Kelas' }}</p>
+                                <p>{{ isSantri ? 'Total Kas Berjalan Saya' : 'Total Kas Berjalan Kelas' }}</p>
                             </div>
                         </div>
                         <div class="col-md-4 col-12">
@@ -377,21 +382,21 @@
                             <div class="dash-card bg-danger shadow">
                                 <i class="fa-solid fa-file-invoice-dollar"></i>
                                 <h3>{{ formatRp(totalKasKolom.terhutang) }}</h3>
-                                <p>{{ session.role === 'santri' ? 'Terhutang Kelas Sebelumnya' : 'Total Terhutang Kelas Sebelumnya' }}</p>
+                                <p>{{ isSantri ? 'Terhutang Kelas Sebelumnya' : 'Total Terhutang Kelas Sebelumnya' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-sack-dollar text-warning me-2"></i> Rekap Kas Harian</h5>
-                            <div class="d-flex gap-2 flex-wrap" v-if="session.role !== 'santri'">
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-sack-dollar text-warning me-2"></i> {{ isSantri ? 'Rekap Kas Saya' : 'Rekap Kas Harian' }}</h5>
+                            <div class="d-flex gap-2 flex-wrap" v-if="!isSantri">
                                 <button @click="openModalKasAwal" class="btn btn-info btn-sm shadow-sm text-white" :disabled="loading"><i class="fa-solid fa-file-invoice me-1"></i> Set Saldo Awal & Hutang</button>
                                 <button @click="openModalKasHarian" class="btn btn-primary btn-sm shadow-sm" style="background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-calendar-check me-1"></i> Input Kas Harian</button>
                                 <button @click="exportExcelKasKelas" class="btn btn-success btn-sm shadow-sm" :disabled="loading"><i class="fa-solid fa-file-excel me-1"></i> Export</button>
                             </div>
                         </div>
                         
-                        <div class="row g-2 mb-3 align-items-end" v-if="session.role !== 'santri'">
+                        <div class="row g-2 mb-3 align-items-end">
                             <div class="col-md-3" v-if="session.role === 'admin' || session.role === 'bendahara'">
                                 <label class="small fw-bold text-muted">Filter Kelas</label>
                                 <select class="form-select form-select-sm" v-model="filterKasKelasTarget">
@@ -446,10 +451,10 @@
                                     </tr>
                                     <tr v-if="rekapKasKelas.length === 0">
                                         <td colspan="10" class="text-center p-4 text-muted">
-                                            Silakan pilih filter kelas yang valid atau pastikan ada data santri di kelas tersebut.
+                                            {{ isSantri ? 'Belum ada data kas kelas untuk akun Anda.' : 'Silakan pilih filter kelas yang valid atau pastikan ada data santri di kelas tersebut.' }}
                                         </td>
                                     </tr>
-                                    <tr v-if="rekapKasKelas.length > 0 && session.role !== 'santri'" class="bg-light" style="border-top: 3px solid #8e44ad;">
+                                    <tr v-if="rekapKasKelas.length > 0 && !isSantri" class="bg-light" style="border-top: 3px solid #8e44ad;">
                                         <td class="text-end fw-bold">TOTAL :</td>
                                         <td class="fw-bold text-success">{{ formatRp(totalKasKolom.saldoAwal) }}</td>
                                         <td class="fw-bold text-danger">{{ formatRp(totalKasKolom.terhutang) }}</td>
@@ -467,27 +472,27 @@
                     </div>
                 </div>
                 
-                <!-- BLOK DATA TAGIHAN SANTRI (DENGAN FILTER BULAN & BELUM BAYAR) -->
+                <!-- BLOK DATA TAGIHAN SANTRI -->
                 <div v-show="view === 'tagihan_siswa'">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-file-signature text-primary me-2"></i> Data Tagihan Santri</h5>
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-file-signature text-primary me-2"></i> {{ isSantri ? 'Tagihan Saya' : 'Data Tagihan Santri' }}</h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <button v-if="session.role !== 'santri'" @click="bukaModalBuatTagihan" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Generate</button>
+                                <button v-if="!isSantri" @click="bukaModalBuatTagihan" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Generate</button>
                             </div>
                         </div>
 
                         <div class="p-3 bg-light rounded border mb-3">
                             <div class="row g-2 align-items-end">
-                                <div class="col-md-4 col-12">
+                                <div class="col-md-4 col-12" v-if="!isSantri">
                                     <label class="small fw-bold text-muted mb-1">Cari Nama Santri</label>
                                     <input type="text" class="form-control form-control-sm" placeholder="Ketik Nama Santri..." v-model="searchTagihan">
                                 </div>
-                                <div class="col-md-4 col-12">
+                                <div :class="isSantri ? 'col-md-6 col-12' : 'col-md-4 col-12'">
                                     <label class="small fw-bold text-muted mb-1">Filter Bulan / Jenis Tagihan</label>
-                                    <input type="text" class="form-control form-control-sm" placeholder="Contoh: Januari 2026 atau SPP..." v-model="searchTagihanPeriode">
+                                    <input type="text" class="form-control form-control-sm" placeholder="Contoh: Januari 2027 atau SPP..." v-model="searchTagihanPeriode">
                                 </div>
-                                <div class="col-md-4 col-12">
+                                <div :class="isSantri ? 'col-md-6 col-12' : 'col-md-4 col-12'">
                                     <label class="small fw-bold text-muted mb-1">Status Pembayaran</label>
                                     <select class="form-select form-select-sm" v-model="filterTagihanStatus">
                                         <option value="semua">Semua Status</option>
@@ -509,7 +514,7 @@
                                         <td class="fw-bold text-danger">{{ formatRp(g.totalKurang) }}</td>
                                         <td class="text-center">
                                             <button class="btn btn-sm btn-outline-primary py-0 px-2 shadow-sm" style="border-color:#8e44ad; color:#8e44ad;" :disabled="loading">Rincian</button>
-                                            <button v-if="session.role !== 'santri'" class="btn btn-sm btn-success py-0 px-2 ms-1 shadow-sm" @click.stop="kirimInfoTagihanWA(g)" :disabled="loading"><i class="fa-brands fa-whatsapp"></i> WA</button>
+                                            <button v-if="!isSantri" class="btn btn-sm btn-success py-0 px-2 ms-1 shadow-sm" @click.stop="kirimInfoTagihanWA(g)" :disabled="loading"><i class="fa-brands fa-whatsapp"></i> WA</button>
                                         </td>
                                     </tr>
                                     <tr v-if="expandedTagihan === g.nama">
@@ -542,18 +547,19 @@
                     </div>
                 </div>
                 
+                <!-- BLOK DATA TABUNGAN SANTRI -->
                 <div v-show="view === 'tabungan'">
                     <div class="card-custom p-4">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 border-bottom pb-3">
-                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-piggy-bank text-info me-2"></i> Data Tabungan Santri <span v-if="session.role==='guru'" class="text-muted fs-6 d-block mt-1">(Kelas: {{ session.kelas || 'Semua' }})</span></h5>
+                            <h5 class="fw-bold m-0 mb-3 mb-md-0"><i class="fa-solid fa-piggy-bank text-info me-2"></i> {{ isSantri ? 'History Tabungan Saya' : 'Data Tabungan Santri' }} <span v-if="session.role==='guru'" class="text-muted fs-6 d-block mt-1">(Kelas: {{ session.kelas || 'Semua' }})</span></h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <input type="text" class="form-control form-control-sm" placeholder="Cari Nama/Kelas..." v-model="searchTabungan">
-                                <button v-if="session.role !== 'santri'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
+                                <input v-if="!isSantri" type="text" class="form-control form-control-sm" placeholder="Cari Nama/Kelas..." v-model="searchTabungan">
+                                <button v-if="!isSantri" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="white-space: nowrap; background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
                                 <button @click="exportExcel" class="btn btn-success btn-sm shadow-sm" :disabled="loading"><i class="fa-solid fa-file-excel me-1"></i> Export XLSX</button>
                             </div>
                         </div>
                         
-                        <div class="mb-3" v-if="session.role !== 'santri' && session.role !== 'guru' && listKelas.length > 0">
+                        <div class="mb-3" v-if="!isSantri && session.role !== 'guru' && listKelas.length > 0">
                             <span class="text-muted fw-bold small me-2"><i class="fa-solid fa-filter"></i> Rekomendasi Filter:</span>
                             <span class="chip-filter" @click="searchTabungan=''">Semua Kelas</span>
                             <span v-for="k in listKelas" :key="k" class="chip-filter" @click="searchTabungan=k">{{ k }}</span>
@@ -606,7 +612,7 @@
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 border-bottom pb-3">
                             <h5 class="fw-bold text-capitalize m-0 mb-3 mb-md-0"><i class="fa-solid fa-table text-primary me-2"></i> Data {{ view === 'siswa' ? 'Santri' : view.replace('_', ' ') }}</h5>
                             <div class="d-flex gap-2 flex-wrap">
-                                <button v-if="session.role !== 'santri' && session.role !== 'guru'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
+                                <button v-if="!isSantri && session.role !== 'guru'" @click="openModal('add')" class="btn btn-primary btn-sm shadow-sm" style="background: #8e44ad; border:none;" :disabled="loading"><i class="fa-solid fa-circle-plus me-1"></i> Tambah Data</button>
                                 <button @click="exportExcel" class="btn btn-success btn-sm shadow-sm" :disabled="loading"><i class="fa-solid fa-file-excel me-1"></i> Export XLSX</button>
                             </div>
                         </div>
@@ -821,6 +827,7 @@
             </footer>
         </div>
         
+        <!-- MODAL GENERATE TAGIHAN -->
         <div v-if="modalBuatTagihan.show" class="modal-custom" style="z-index: 1065;">
             <div class="modal-body-custom shadow-lg sm">
                 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
@@ -848,13 +855,13 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-bold">Jenis / Nama Tagihan</label>
-                    <input type="text" class="form-control" placeholder="Contoh: SPP Februari 2026" v-model="formBuatTagihan.jenis">
+                    <input type="text" class="form-control" placeholder="Contoh: SPP Februari 2027" v-model="formBuatTagihan.jenis">
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-bold">Nominal Tagihan (Rp)</label>
                     <div class="input-group">
                         <span class="input-group-text bg-light fw-bold">Rp</span>
-                        <input type="number" class="form-control" placeholder="Contoh: 250000" v-model.number="formBuatTagihan.nominal">
+                        <input type="number" class="form-control" placeholder="Contoh: 40000" v-model.number="formBuatTagihan.nominal">
                     </div>
                 </div>
                 <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
@@ -864,6 +871,7 @@
             </div>
         </div>
         
+        <!-- MODAL PEMBAYARAN -->
         <div v-if="modalBayar.show" class="modal-custom">
             <div class="modal-body-custom shadow-lg">
                 <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
@@ -1229,6 +1237,10 @@ createApp({
         }
     },
     computed: {
+        isSantri() {
+            const r = (this.session.role || '').toString().trim().toLowerCase();
+            return r === 'santri' || r === 'siswa';
+        },
         totalTagihanCart() { return this.formBayar.items.reduce((sum, item) => sum + Number(item.nilai_bayar || 0), 0); },
         totalMultiBayar() {
             return Number(this.formBayar.metodeBayar.tunai || 0) +
@@ -1253,6 +1265,10 @@ createApp({
         },
         filteredHistoryRows() {
             let rows = this.historyPembayaranSiswa;
+            if (this.isSantri) {
+                const targetNama = (this.session.nama || '').toLowerCase().trim();
+                rows = rows.filter(r => (r[1] || '').toString().toLowerCase().trim() === targetNama);
+            }
             if (this.filterHistoryMode === 'hari_ini') {
                 const today = getToday();
                 rows = rows.filter(r => (r[6] || '').toString().slice(0, 10) === today);
@@ -1289,6 +1305,14 @@ createApp({
         filteredGroupedTagihan() {
             if(this.view !== 'tagihan_siswa') return [];
             let rows = this.tableData.body;
+            if (this.isSantri) {
+                const targetNama = (this.session.nama || '').toLowerCase().trim();
+                const targetId = (this.session.userId || '').toLowerCase().trim();
+                rows = rows.filter(r =>
+                    (r[2] || '').toString().toLowerCase().trim() === targetNama ||
+                    (targetId && (r[1] || '').toString().toLowerCase().trim() === targetId)
+                );
+            }
             if (this.searchTagihanPeriode) {
                 let p = this.searchTagihanPeriode.toLowerCase();
                 rows = rows.filter(r => (r[3] || '').toString().toLowerCase().includes(p));
@@ -1307,7 +1331,7 @@ createApp({
                 groups[nama].totalKurang += Number(row[6] || 0);
             });
             let arr = Object.values(groups);
-            if(this.searchTagihan) {
+            if(!this.isSantri && this.searchTagihan) {
                 let s = this.searchTagihan.toLowerCase();
                 arr = arr.filter(g => g.nama.toLowerCase().includes(s));
             }
@@ -1316,10 +1340,17 @@ createApp({
         rekapKasKelas() {
             if (this.view !== 'kas_kelas') return [];
             let targetKelas = this.session.role === 'guru' ? this.session.kelas : this.filterKasKelasTarget;
-            if (this.session.role === 'santri') targetKelas = this.session.kelas; 
+            if (this.isSantri) targetKelas = this.session.kelas; 
             let students = this.listSiswa;
             if (targetKelas) students = students.filter(s => s.kelas.toLowerCase() === targetKelas.toLowerCase());
-            if (this.session.role === 'santri') students = students.filter(s => s.nama.toLowerCase() === this.session.nama.toLowerCase());
+            if (this.isSantri) {
+                const targetNama = (this.session.nama || '').toLowerCase().trim();
+                const targetId = (this.session.userId || '').toLowerCase().trim();
+                students = students.filter(s =>
+                    s.nama.toLowerCase().trim() === targetNama ||
+                    (targetId && s.nis.toString().toLowerCase().trim() === targetId)
+                );
+            }
             let matrix = students.map(s => {
                 let kAwal = this.kasAwalList.find(x => x[1].toLowerCase() === s.nama.toLowerCase() && x[2].toLowerCase() === s.kelas.toLowerCase());
                 let sAwal = kAwal ? Number(kAwal[3]) : 0;
@@ -1343,7 +1374,7 @@ createApp({
                 let m = String(date.getMonth() + 1).padStart(2, '0');
                 let y = String(date.getFullYear());
                 
-                let st = matrix.find(x => x.nama.toLowerCase() === nama.toLowerCase());
+                let st = matrix.find(x => x.nama.toLowerCase().trim() === nama.toLowerCase().trim());
                 if (st) {
                     st.totalBerjalan += nominal; 
                     
@@ -1380,11 +1411,16 @@ createApp({
         groupedTabungan() {
             if (this.view !== 'tabungan') return [];
             let groups = {};
-            
-            let iTgl = this.idxTabungan.tgl !== -1 ? this.idxTabungan.tgl : 1;
             let iNominal = this.idxTabungan.nominal !== -1 ? this.idxTabungan.nominal : 3;
             let iSaldo = this.idxTabungan.saldo;
-            this.tableData.body.forEach(row => {
+            let rows = this.tableData.body;
+
+            if (this.isSantri) {
+                const targetNama = (this.session.nama || '').toLowerCase().trim();
+                rows = rows.filter(r => (r[2] || '').toString().toLowerCase().trim() === targetNama);
+            }
+
+            rows.forEach(row => {
                 let nama = row[2];
                 if (!groups[nama]) {
                     let s = this.listSiswa.find(x => x.nama === nama);
@@ -1409,7 +1445,7 @@ createApp({
                 g.currentSaldo = saldoSum;
             });
             
-            if (this.searchTabungan) {
+            if (!this.isSantri && this.searchTabungan) {
                 let s = this.searchTabungan.toLowerCase();
                 arr = arr.filter(g => g.nama.toLowerCase().includes(s) || g.kelas.toLowerCase().includes(s));
             }
@@ -1494,6 +1530,23 @@ createApp({
         window.addEventListener('afterprint', () => { this.printMode = ''; });
     },
     methods: {
+        async sinkronData() {
+            this.loading = true;
+            try {
+                Object.keys(sessionStorage).forEach(key => {
+                    if (key.startsWith("erp_cache_")) sessionStorage.removeItem(key);
+                });
+                await this.apiCall('clearCache');
+                this.listSiswa = [];
+                this.listKelas = [];
+                await this.fetchDropdowns();
+                this.go(this.view);
+                this.toast('Data berhasil disinkronkan dari Spreadsheet!', 'success');
+            } catch (err) {
+                this.loading = false;
+                Swal.fire('Gagal Sinkron', err.message, 'error');
+            }
+        },
         setFilterHistoryMode(mode) {
             this.filterHistoryMode = mode;
             if (mode === 'tanggal' && !this.filterHistoryDate) this.filterHistoryDate = getToday();
@@ -1539,7 +1592,7 @@ createApp({
             }
             
             const isRead = ['getModuleData', 'getDashboardStats', 'getDaftarSiswa', 'getTagihanSiswa', 'getDaftarKelas', 'getDropdownData', 'getSaldoTabungan'].includes(action);
-            const isWrite = ['prosesPembayaranSiswa', 'generateTagihan', 'crudOperation', 'batchSaveKas', 'batchSaveKasAwal'].includes(action);
+            const isWrite = ['prosesPembayaranSiswa', 'generateTagihan', 'crudOperation', 'batchSaveKas', 'batchSaveKasAwal', 'clearCache', 'resetCache'].includes(action);
             
             const cacheKey = "erp_cache_" + action + "_" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             
@@ -1611,12 +1664,21 @@ createApp({
                 if(res.success) {
                     this.isLoggedIn = true; this.session = res;
                     localStorage.setItem('erp_session', JSON.stringify(res));
+                    Object.keys(sessionStorage).forEach(key => {
+                        if (key.startsWith("erp_cache_")) sessionStorage.removeItem(key);
+                    });
                     this.fetchDropdowns();
                     this.go('dashboard');
                 } else Swal.fire('Gagal Login', res.message, 'error');
             } catch (err) { this.loading = false; Swal.fire('Error API', err.message, 'error'); }
         },
-        logout() { localStorage.removeItem('erp_session'); this.isLoggedIn = false; this.session = {}; this.form = { user: '', pass: '' }; },
+        logout() {
+            localStorage.removeItem('erp_session');
+            Object.keys(sessionStorage).forEach(key => {
+                if (key.startsWith("erp_cache_")) sessionStorage.removeItem(key);
+            });
+            this.isLoggedIn = false; this.session = {}; this.form = { user: '', pass: '' };
+        },
         
         go(menu) {
             this.view = menu;
@@ -1636,7 +1698,13 @@ createApp({
             this.loading = true;
             this.expandedHistory = null;
             try {
-                const res = await this.apiCall('getModuleData', { moduleName: 'pendapatan', role: this.session.role, namaUser: this.session.nama, kelas: this.session.kelas });
+                const res = await this.apiCall('getModuleData', {
+                    moduleName: 'pendapatan',
+                    role: this.session.role,
+                    namaUser: this.session.nama,
+                    kelas: this.session.kelas,
+                    userId: this.session.userId
+                });
                 this.loading = false;
                 if(res.success) {
                     this.tableData = { header: res.header, body: res.body };
@@ -1887,7 +1955,13 @@ createApp({
             this.expandedTabungan = null;
             let targetModule = overrideModule ? overrideModule : this.view;
             try {
-                const res = await this.apiCall('getModuleData', { moduleName: targetModule, role: this.session.role, namaUser: this.session.nama, kelas: this.session.kelas });
+                const res = await this.apiCall('getModuleData', {
+                    moduleName: targetModule,
+                    role: this.session.role,
+                    namaUser: this.session.nama,
+                    kelas: this.session.kelas,
+                    userId: this.session.userId
+                });
                 this.loading = false;
                 if(res.success) {
                     this.tableData = { header: res.header, body: res.body };
@@ -1896,7 +1970,7 @@ createApp({
                         if (res.extra.listSiswa) this.listSiswa = res.extra.listSiswa;
                         if (res.extra.listKelas) this.listKelas = res.extra.listKelas;
                         if (res.extra.kasAwal) this.kasAwalList = res.extra.kasAwal; 
-                    } else if(['tagihan_siswa', 'tabungan', 'kas_kelas'].includes(targetModule)) {
+                    } else if(['tagihan_siswa', 'tabungan', 'kas_kelas'].includes(targetModule) && !this.isSantri) {
                         if(this.listKelas.length === 0) this.fetchDaftarKelas();
                         if(this.listSiswa.length === 0) {
                             const resSiswa = await this.apiCall('getDaftarSiswa');
@@ -1909,11 +1983,16 @@ createApp({
         async loadDashboard() {
             this.loading = true;
             try {
-                const res = await this.apiCall('getDashboardStats', { role: this.session.role, namaUser: this.session.nama, kelas: this.session.kelas });
+                const res = await this.apiCall('getDashboardStats', {
+                    role: this.session.role,
+                    namaUser: this.session.nama,
+                    kelas: this.session.kelas,
+                    userId: this.session.userId
+                });
                 this.loading = false;
                 if(res.success) {
                     this.stats = res;
-                    this.$nextTick(() => { if(this.view === 'dashboard' && this.session.role !== 'santri') this.renderChart(); });
+                    this.$nextTick(() => { if(this.view === 'dashboard') this.renderChart(); });
                 }
             } catch(err) { this.loading = false; }
         },
@@ -1922,7 +2001,7 @@ createApp({
             const ctx = document.getElementById('chartIncome');
             if(ctx && this.stats.chartPendapatan.labels.length > 0) {
                 let chartColors = ['#8e44ad', '#2ecc71', '#f1c40f', '#e74c3c', '#9b59b6'];
-                if(this.session.role === 'santri') chartColors = ['#e74c3c', '#2ecc71'];
+                if(this.isSantri) chartColors = ['#e74c3c', '#2ecc71'];
                 myChart = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
